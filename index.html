@@ -11,7 +11,6 @@
 :root {
   --gold: #C9A84C;
   --gold2: #E8C97A;
-  --gold3: #F7E3A3;
   --dark: #07080D;
   --dark2: #0C0D16;
   --text: #EEE5CE;
@@ -23,8 +22,8 @@ body {
   color: var(--text);
   font-family: 'Tajawal', sans-serif;
   min-height: 100vh;
-  overflow-x: hidden;
   direction: rtl;
+  overflow-x: hidden;
 }
 
 body::before {
@@ -38,7 +37,8 @@ body::before {
   z-index: 0;
 }
 
-.wrap {
+/* ===== MAIN PAGE ===== */
+#main-page {
   position: relative;
   z-index: 1;
   max-width: 820px;
@@ -51,12 +51,10 @@ body::before {
   background: linear-gradient(90deg, transparent, var(--gold), var(--gold2), var(--gold), transparent);
 }
 
-/* HERO */
 .hero {
   padding: 70px 0 50px;
   text-align: center;
 }
-
 .moon-emoji {
   font-size: 72px;
   display: block;
@@ -66,87 +64,26 @@ body::before {
 }
 @keyframes breathe {
   0%,100% { transform: translateY(0); }
-  50%      { transform: translateY(-10px); filter: drop-shadow(0 0 55px rgba(201,168,76,0.95)); }
+  50% { transform: translateY(-10px); filter: drop-shadow(0 0 55px rgba(201,168,76,0.95)); }
 }
+.hero-tag { font-size: 0.9rem; color: var(--gold); margin-bottom: 18px; opacity: 0.75; font-weight: 500; }
+.hero-title { font-size: clamp(2.6rem, 9vw, 5.2rem); font-weight: 800; line-height: 1.3; color: var(--gold2); }
+.hero-sub { font-size: clamp(1rem, 2.5vw, 1.18rem); color: var(--muted); margin-top: 14px; font-weight: 300; }
 
-.hero-tag {
-  font-size: 0.82rem;
-  color: var(--gold);
-  margin-bottom: 18px;
-  opacity: 0.75;
-  font-weight: 500;
-}
+.orn { display: flex; align-items: center; gap: 18px; margin: 44px 0; }
+.orn-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,168,76,0.45), transparent); }
+.orn-diamond { width: 8px; height: 8px; background: var(--gold); transform: rotate(45deg); box-shadow: 0 0 12px rgba(201,168,76,0.6); }
 
-.hero-title {
-  font-size: clamp(2.6rem, 9vw, 5.2rem);
-  font-weight: 800;
-  line-height: 1.3;
-  color: var(--gold2);
-
-
-
-
-}
-
-.hero-sub {
-  font-size: clamp(1rem, 2.5vw, 1.18rem);
-  color: var(--muted);
-  margin-top: 14px;
-  font-weight: 300;
-}
-
-/* ORNAMENT */
-.orn {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin: 44px 0;
-}
-.orn-line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.45), transparent);
-}
-.orn-diamond {
-  width: 8px; height: 8px;
-  background: var(--gold);
-  transform: rotate(45deg);
-  box-shadow: 0 0 12px rgba(201,168,76,0.6);
-}
-
-/* MESSAGE */
 .msg-block {
   border: 1px solid rgba(201,168,76,0.16);
   border-radius: 20px;
   padding: 48px 40px;
   background: linear-gradient(160deg, rgba(201,168,76,0.04) 0%, transparent 60%);
-  margin-bottom: 60px;
-  position: relative;
-  overflow: hidden;
+  margin-bottom: 40px;
 }
-.msg-block::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 160px; height: 160px;
-  background: radial-gradient(circle, rgba(201,168,76,0.06), transparent 70%);
-  pointer-events: none;
-}
+.msg-text { font-size: clamp(1.1rem, 2.8vw, 1.45rem); font-weight: 400; line-height: 2.5; text-align: center; color: var(--text); }
+.msg-text em { font-style: normal; color: var(--gold2); font-weight: 700; }
 
-.msg-text {
-  font-size: clamp(1.1rem, 2.8vw, 1.45rem);
-  font-weight: 400;
-  line-height: 2.5;
-  text-align: center;
-  color: var(--text);
-}
-.msg-text em {
-  font-style: normal;
-  color: var(--gold2);
-  font-weight: 700;
-}
-
-/* WARNING BOX */
 .warning-box {
   border: 1px solid rgba(201,168,76,0.35);
   border-right: 4px solid var(--gold);
@@ -158,38 +95,13 @@ body::before {
   gap: 16px;
   align-items: flex-start;
 }
-.warning-icon {
-  font-size: 1.5rem;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-.warning-text {
-  font-size: 0.95rem;
-  font-weight: 500;
-  line-height: 1.9;
-  color: var(--text);
-}
-.warning-text strong {
-  color: var(--gold2);
-  font-weight: 700;
-}
+.warning-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+.warning-text { font-size: 0.95rem; font-weight: 500; line-height: 1.9; color: var(--text); }
+.warning-text strong { color: var(--gold2); font-weight: 700; }
 
-/* GIFTS */
-.section-label {
-  text-align: center;
-  margin-bottom: 36px;
-}
-.section-label h2 {
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  font-weight: 700;
-  color: var(--gold2);
-  margin-bottom: 8px;
-}
-.section-label p {
-  color: var(--muted);
-  font-size: 0.88rem;
-  font-weight: 300;
-}
+.section-label { text-align: center; margin-bottom: 36px; }
+.section-label h2 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; color: var(--gold2); margin-bottom: 8px; }
+.section-label p { color: var(--muted); font-size: 0.88rem; font-weight: 300; }
 
 .gifts-grid {
   display: grid;
@@ -204,13 +116,11 @@ body::before {
   text-align: center;
   background: var(--dark2);
   transition: border-color 0.3s, transform 0.35s, box-shadow 0.35s;
-  position: relative;
-  overflow: hidden;
   animation: fadeUp 0.6s both;
 }
 @keyframes fadeUp {
   from { opacity:0; transform: translateY(20px); }
-  to   { opacity:1; transform: translateY(0); }
+  to { opacity:1; transform: translateY(0); }
 }
 .gift-card:nth-child(1){animation-delay:.05s}
 .gift-card:nth-child(2){animation-delay:.11s}
@@ -219,96 +129,196 @@ body::before {
 .gift-card:nth-child(5){animation-delay:.29s}
 .gift-card:nth-child(6){animation-delay:.35s}
 .gift-card:nth-child(7){animation-delay:.41s}
+.gift-card:hover { border-color: var(--gold); transform: translateY(-5px); box-shadow: 0 18px 42px rgba(0,0,0,0.5); }
 
-.gift-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(201,168,76,0.06), transparent);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.gift-card:hover {
-  border-color: var(--gold);
-  transform: translateY(-5px);
-  box-shadow: 0 18px 42px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.1);
-}
-.gift-card:hover::after { opacity: 1; }
+.gift-num { font-size: 0.68rem; letter-spacing: 2px; color: rgba(201,168,76,0.38); margin-bottom: 14px; font-weight: 500; }
+.gift-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+.gift-name { font-size: 0.88rem; color: var(--gold2); font-weight: 600; margin-bottom: 18px; }
 
-.gift-num {
-  font-size: 0.68rem;
-  letter-spacing: 4px;
-  color: rgba(201,168,76,0.38);
-  margin-bottom: 14px;
-  font-weight: 500;
-}
-.gift-icon {
-  font-size: 2rem;
-  margin-bottom: 12px;
-  display: block;
-}
-.gift-name {
-  font-size: 0.88rem;
-  color: var(--gold2);
-  font-weight: 600;
-  letter-spacing: 1px;
-  margin-bottom: 18px;
-}
-
-.btn {
+.btn-main {
   display: inline-block;
-  padding: 11px 26px;
+  padding: 12px 28px;
   border-radius: 50px;
   font-family: 'Tajawal', sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  text-decoration: none;
   background: linear-gradient(135deg, #8B6914, var(--gold), var(--gold2));
   color: #07080D;
-  transition: all 0.3s;
+  cursor: pointer;
+  border: none;
   box-shadow: 0 4px 18px rgba(201,168,76,0.28);
-  position: relative;
-  overflow: hidden;
-  letter-spacing: 0.5px;
+  transition: all 0.3s;
 }
-.btn::before {
-  content: '';
-  position: absolute;
-  top: 0; left: -100%;
-  width: 55%; height: 100%;
-  background: rgba(255,255,255,0.18);
-  transform: skewX(-20deg);
-  transition: left 0.4s;
-}
-.btn:hover::before { left: 150%; }
-.btn:hover {
-  box-shadow: 0 6px 26px rgba(201,168,76,0.5);
-  transform: scale(1.04);
+.btn-main:hover { box-shadow: 0 6px 26px rgba(201,168,76,0.5); transform: scale(1.04); }
+
+.closing { text-align: center; padding: 65px 0 0; }
+.closing-main { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 700; color: var(--gold); opacity: 0.75; line-height: 1.9; }
+.closing-small { margin-top: 12px; color: var(--muted); font-size: 0.88rem; font-weight: 300; }
+.bottom-line { height: 1px; background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent); margin-top: 58px; }
+
+
+/* ===== GIFT PAGE (الصفحة الثانية) ===== */
+#gift-page {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--dark);
+  overflow-y: auto;
 }
 
-/* CLOSING */
-.closing {
+#gift-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(120,90,20,0.2) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gift-page-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 60px 28px 80px;
   text-align: center;
-  padding: 65px 0 0;
 }
-.closing-main {
-  font-size: clamp(1.5rem, 4vw, 2.2rem);
-  font-weight: 700;
-  color: var(--gold);
-  opacity: 0.75;
-  line-height: 1.9;
+
+.back-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: rgba(201,168,76,0.12);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 50px;
+  padding: 10px 22px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold2);
+  cursor: pointer;
+  z-index: 200;
+  transition: all 0.3s;
 }
-.closing-small {
-  margin-top: 12px;
+.back-btn:hover { background: rgba(201,168,76,0.2); }
+
+.gift-moon {
+  font-size: 80px;
+  display: block;
+  margin-bottom: 30px;
+  animation: breathe 5s ease-in-out infinite;
+  filter: drop-shadow(0 0 40px rgba(201,168,76,0.7));
+}
+
+.gift-page-title {
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  font-weight: 800;
+  color: var(--gold2);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.gift-page-sub {
+  font-size: 1rem;
   color: var(--muted);
-  font-size: 0.88rem;
+  margin-bottom: 44px;
   font-weight: 300;
 }
 
-.bottom-line {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
-  margin-top: 58px;
+.gift-message-card {
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 20px;
+  padding: 40px 32px;
+  background: linear-gradient(160deg, rgba(201,168,76,0.05), transparent);
+  margin-bottom: 36px;
+  text-align: center;
+}
+
+.gift-message-text {
+  font-size: clamp(1.05rem, 3vw, 1.3rem);
+  font-weight: 400;
+  line-height: 2.4;
+  color: var(--text);
+}
+.gift-message-text em {
+  font-style: normal;
+  color: var(--gold2);
+  font-weight: 700;
+}
+
+.gift-number-badge {
+  display: inline-block;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 50px;
+  padding: 6px 20px;
+  font-size: 0.8rem;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+  font-weight: 600;
+}
+
+.copy-section {
+  background: var(--dark2);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 16px;
+  padding: 28px 24px;
+  margin-bottom: 12px;
+}
+
+.copy-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+
+.copy-link-box {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 0.78rem;
+  color: var(--gold);
+  word-break: break-all;
+  margin-bottom: 18px;
+  font-family: monospace;
+  text-align: left;
+  direction: ltr;
+}
+
+.btn-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 36px;
+  border-radius: 50px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #8B6914, var(--gold), var(--gold2));
+  color: #07080D;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 4px 22px rgba(201,168,76,0.35);
+  transition: all 0.3s;
+  width: 100%;
+  justify-content: center;
+}
+.btn-copy:hover { box-shadow: 0 6px 30px rgba(201,168,76,0.55); transform: scale(1.03); }
+.btn-copy.copied {
+  background: linear-gradient(135deg, #1a4a2e, #2d7a4f);
+  color: #fff;
+  box-shadow: 0 4px 22px rgba(45,122,79,0.4);
+}
+
+.copy-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 14px;
 }
 </style>
 </head>
@@ -316,7 +326,9 @@ body::before {
 
 <div class="top-line"></div>
 
-<div class="wrap">
+<!-- ===== MAIN PAGE ===== -->
+<div id="main-page">
+<div style="max-width:820px;margin:0 auto;padding:0 24px 100px;position:relative;z-index:1;">
 
   <div class="hero">
     <span class="moon-emoji">🌙</span>
@@ -325,11 +337,7 @@ body::before {
     <p class="hero-sub">تقبل الله منا ومنكم صالح الأعمال</p>
   </div>
 
-  <div class="orn">
-    <div class="orn-line"></div>
-    <div class="orn-diamond"></div>
-    <div class="orn-line"></div>
-  </div>
+  <div class="orn"><div class="orn-line"></div><div class="orn-diamond"></div><div class="orn-line"></div></div>
 
   <div class="msg-block">
     <p class="msg-text">
@@ -341,7 +349,6 @@ body::before {
     </p>
   </div>
 
-  <!-- WARNING -->
   <div class="warning-box">
     <span class="warning-icon">⚠️</span>
     <p class="warning-text">
@@ -351,78 +358,167 @@ body::before {
     </p>
   </div>
 
-  <div class="orn">
-    <div class="orn-line"></div>
-    <div class="orn-diamond"></div>
-    <div class="orn-line"></div>
-  </div>
+  <div class="orn"><div class="orn-line"></div><div class="orn-diamond"></div><div class="orn-line"></div></div>
 
   <div class="section-label">
     <h2>العيديات</h2>
-    <p>نيترو ديسكورد — لكل شخص رابطه الخاص، أول ما يجيك</p>
+    <p>اضغط على عيديتك وانسخ رابطك الخاص</p>
   </div>
 
   <div class="gifts-grid">
-
     <div class="gift-card">
       <div class="gift-num">GIFT · 01</div>
       <span class="gift-icon">💜</span>
       <div class="gift-name">Discord Nitro</div>
-      <a class="btn" href="https://promos.discord.gg/6FPQ3pTqzyTAjytQWjMS7S5S" target="_blank">استلم العيدية</a>
+      <button class="btn-main" onclick="openGift(1)">استلم العيدية</button>
     </div>
-
     <div class="gift-card">
       <div class="gift-num">GIFT · 02</div>
       <span class="gift-icon">💜</span>
       <div class="gift-name">Discord Nitro</div>
-      <a class="btn" href="https://promos.discord.gg/6B4HCrHkyfzajnfcT68U3n5r" target="_blank">استلم العيدية</a>
+      <button class="btn-main" onclick="openGift(2)">استلم العيدية</button>
     </div>
-
     <div class="gift-card">
       <div class="gift-num">GIFT · 03</div>
       <span class="gift-icon">💜</span>
       <div class="gift-name">Discord Nitro</div>
-      <a class="btn" href="https://promos.discord.gg/6Ha6UaQjPUfSPtqRBU8aWAun" target="_blank">استلم العيدية</a>
+      <button class="btn-main" onclick="openGift(3)">استلم العيدية</button>
     </div>
-
     <div class="gift-card">
       <div class="gift-num">GIFT · 04</div>
       <span class="gift-icon">💜</span>
       <div class="gift-name">Discord Nitro</div>
-      <a class="btn" href="https://promos.discord.gg/62vNZx3TQgvfEVNn2RgUahsa" target="_blank">استلم العيدية</a>
+      <button class="btn-main" onclick="openGift(4)">استلم العيدية</button>
     </div>
-
     <div class="gift-card">
       <div class="gift-num">GIFT · 05</div>
       <span class="gift-icon">💜</span>
       <div class="gift-name">Discord Nitro</div>
-      <a class="btn" href="https://promos.discord.gg/65EZXBHNb7uqAWHSSCbaHMg5" target="_blank">استلم العيدية</a>
+      <button class="btn-main" onclick="openGift(5)">استلم العيدية</button>
     </div>
-
     <div class="gift-card">
       <div class="gift-num">GIFT · 06</div>
       <span class="gift-icon">💜</span>
       <div class="gift-name">Discord Nitro</div>
-      <a class="btn" href="https://promos.discord.gg/6GxRRQNgV4sP3yqdvMymfYUy" target="_blank">استلم العيدية</a>
+      <button class="btn-main" onclick="openGift(6)">استلم العيدية</button>
     </div>
-
     <div class="gift-card">
       <div class="gift-num">GIFT · 07</div>
       <span class="gift-icon">💜</span>
       <div class="gift-name">Discord Nitro</div>
-      <a class="btn" href="https://promos.discord.gg/64Gf9x6XumjDJB8VefXMUdGA" target="_blank">استلم العيدية</a>
+      <button class="btn-main" onclick="openGift(7)">استلم العيدية</button>
     </div>
-
   </div>
 
   <div class="closing">
     <p class="closing-main">تقبل الله منا ومنكم<br>وجعل أيامكم كلها عيد</p>
     <p class="closing-small">كل عام وأنتم بخير وسعادة ونعمة 🌙</p>
   </div>
-
   <div class="bottom-line"></div>
 
 </div>
+</div>
+
+<!-- ===== GIFT PAGE ===== -->
+<div id="gift-page">
+  <button class="back-btn" onclick="closGift()">→ رجوع</button>
+  <div class="gift-page-inner">
+    <span class="gift-moon">🎁</span>
+    <div class="gift-number-badge" id="gift-badge">GIFT · 01</div>
+    <h2 class="gift-page-title">عيدك مبارك وعساك دوم بخير</h2>
+    <p class="gift-page-sub">هذي عيديتك الخاصة، بالهنا والعافية 🌙</p>
+
+    <div class="gift-message-card">
+      <p class="gift-message-text">
+        يسعدني أن أهديك هذي اللحظة<br>
+        في يوم العيد الكبير<br><br>
+        ما تستاهل إلا كل خير<br>
+        وربي يحفظك ويوفقك دوم<br><br>
+        هذي عيديتي لك — <em>نيترو ديسكورد</em><br>
+        استمتع فيها وأنت بصحة وعافية 💜
+      </p>
+    </div>
+
+    <div class="copy-section">
+      <p class="copy-label">رابط عيديتك — اضغط الزر انسخه وافتحه بديسكورد</p>
+      <div class="copy-link-box" id="gift-link-display">—</div>
+      <button class="btn-copy" id="copy-btn" onclick="copyLink()">
+        <span id="copy-icon">📋</span>
+        <span id="copy-text">انسخ الرابط</span>
+      </button>
+    </div>
+    <p class="copy-note">بعد النسخ، افتح ديسكورد والصق الرابط في المتصفح</p>
+  </div>
+</div>
+
+<script>
+var links = [
+  'https://promos.discord.gg/6FPQ3pTqzyTAjytQWjMS7S5S',
+  'https://promos.discord.gg/6B4HCrHkyfzajnfcT68U3n5r',
+  'https://promos.discord.gg/6Ha6UaQjPUfSPtqRBU8aWAun',
+  'https://promos.discord.gg/62vNZx3TQgvfEVNn2RgUahsa',
+  'https://promos.discord.gg/65EZXBHNb7uqAWHSSCbaHMg5',
+  'https://promos.discord.gg/6GxRRQNgV4sP3yqdvMymfYUy',
+  'https://promos.discord.gg/64Gf9x6XumjDJB8VefXMUdGA'
+];
+
+var currentLink = '';
+
+function openGift(num) {
+  currentLink = links[num - 1];
+  document.getElementById('gift-badge').textContent = 'GIFT · 0' + num;
+  document.getElementById('gift-link-display').textContent = currentLink;
+  document.getElementById('copy-btn').className = 'btn-copy';
+  document.getElementById('copy-icon').textContent = '📋';
+  document.getElementById('copy-text').textContent = 'انسخ الرابط';
+  document.getElementById('gift-page').style.display = 'block';
+  document.getElementById('main-page').style.display = 'none';
+  window.scrollTo(0,0);
+}
+
+function closGift() {
+  document.getElementById('gift-page').style.display = 'none';
+  document.getElementById('main-page').style.display = 'block';
+  window.scrollTo(0,0);
+}
+
+function copyLink() {
+  if (!currentLink) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(currentLink).then(function() {
+      showCopied();
+    }).catch(function() {
+      fallbackCopy();
+    });
+  } else {
+    fallbackCopy();
+  }
+}
+
+function fallbackCopy() {
+  var el = document.createElement('textarea');
+  el.value = currentLink;
+  el.style.position = 'fixed';
+  el.style.opacity = '0';
+  document.body.appendChild(el);
+  el.focus();
+  el.select();
+  try { document.execCommand('copy'); showCopied(); } catch(e) {}
+  document.body.removeChild(el);
+}
+
+function showCopied() {
+  var btn = document.getElementById('copy-btn');
+  btn.className = 'btn-copy copied';
+  document.getElementById('copy-icon').textContent = '✅';
+  document.getElementById('copy-text').textContent = 'تم النسخ!';
+  setTimeout(function() {
+    btn.className = 'btn-copy';
+    document.getElementById('copy-icon').textContent = '📋';
+    document.getElementById('copy-text').textContent = 'انسخ الرابط';
+  }, 3000);
+}
+</script>
 
 </body>
 </html>
